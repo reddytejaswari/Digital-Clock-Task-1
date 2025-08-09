@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock with Date</title>
+
+    <style>
+        /* Page styling */
+        body {
+            background-color: #1e1e1e;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        /* Clock styling */
+        .clock {
+            font-size: 60px;
+            background: #333;
+            padding: 20px 40px;
+            border-radius: 10px;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        /* Date styling */
+        .date {
+            margin-top: 15px;
+            font-size: 20px;
+            color: #00ffcc;
+        }
+
+        /* Heading */
+        h1 {
+            margin-bottom: 40px;
+            color: #00ffcc;
+        }
+
+        /* Button styling */
+        button {
+            margin-top: 25px;
+            padding: 10px 20px;
+            font-size: 16px;
+            background: #00ffcc;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            color: #000;
+        }
+
+        button:hover {
+            background: #00cca3;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Digital Clock</h1>
+
+    <!-- Clock -->
+    <div class="clock" id="clock">00:00:00</div>
+
+    <!-- Date -->
+    <div class="date" id="date">Loading date...</div>
+
+    <!-- Button for interaction -->
+    <button onclick="showMessage()">Click Me!</button>
+
+    <script>
+        // Function to update time
+        function updateClock() {
+            let now = new Date();
+
+            // Get hours, minutes, seconds
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            let seconds = now.getSeconds();
+
+            // Determine AM/PM
+            let ampm = hours >= 12 ? "PM" : "AM";
+
+            // Convert to 12-hour format
+            hours = hours % 12;
+            hours = hours ? hours : 12; // 0 becomes 12
+
+            // Add leading zeros
+            hours = (hours < 10) ? "0" + hours : hours;
+            minutes = (minutes < 10) ? "0" + minutes : minutes;
+            seconds = (seconds < 10) ? "0" + seconds : seconds;
+
+            // Display time
+            document.getElementById("clock").innerText = `${hours}:${minutes}:${seconds} ${ampm}`;
+
+            // Display date
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById("date").innerText = now.toLocaleDateString("en-US", options);
+        }
+
+        // Function for button alert
+        function showMessage() {
+            alert("Hello! Have a great day 😊");
+        }
+
+        // Update every second
+        setInterval(updateClock, 1000);
+        updateClock(); // Run once immediately
+    </script>
+
+</body>
+</html>
